@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxcpm2-mlx"
+dynamic = ["version"]
+description = "VoxCPM2 text-to-speech inference on Apple Silicon with MLX"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = [
+    "mlx>=0.25.2",
+    "numpy>=1.26.4",
+    "huggingface_hub>=1.0",
+    "transformers>=5.0.0",
+    "mlx-lm==0.31.1",
+    "miniaudio>=1.61",
+    "librosa==0.11.0",
+    "scipy>=1.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=7.0.0",
+    "black>=24.2.0",
+]
+
+[project.scripts]
+voxcpm2-mlx = "main:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "version.__version__"}
+
+[tool.setuptools]
+py-modules = ["audio_io", "main", "utils", "version"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["tts", "tts.*"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.black]
+line-length = 88
+target-version = ["py310"]
